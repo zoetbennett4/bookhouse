@@ -1,7 +1,7 @@
 const cachePrefix = "zoes-bookhouse-static-";
-const cacheName = cachePrefix + "v7";
+const cacheName = cachePrefix + "v8";
 const localFiles = [
-  "./", "./index.html", "./app.js?v=6", "./model.js?v=5", "./store.js", "./config.js", "./styles.css?v=7", "./manifest.webmanifest?v=3",
+  "./", "./index.html", "./app.js?v=6", "./model.js?v=5", "./store.js", "./config.js", "./styles.css?v=8", "./manifest.webmanifest?v=3",
   "./assets/supabase.js", "./assets/fraunces.woff2", "./assets/dm-sans.woff2", "./assets/reading-room.webp",
   "./assets/icon-192.png", "./assets/icon-512.png", "./assets/entry-door.webp", "./assets/lantern.webp", "./assets/cinzel-decorative-bold.woff2",
 ];
