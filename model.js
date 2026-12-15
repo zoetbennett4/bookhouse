@@ -13,8 +13,6 @@ export const collections = {
 
 export const routes = {
   library: "The shelves",
-  "to-read": "To read",
-  "on-hold": "On hold",
   "to-buy": "To buy",
   progress: "Reading progress",
 };
@@ -24,13 +22,11 @@ export const collator = new Intl.Collator(undefined, { sensitivity: "base", nume
 export const normalize = (value) => String(value ?? "")
   .normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
 
-export function shelfBooks(books, route) {
-  switch (route) {
-    case "to-read": return books.filter((book) => book.queued || book.collection === "reading_list");
-    case "on-hold": return books.filter((book) => book.status === "hold");
-    case "to-buy": return books.filter((book) => book.collection === "wishlist");
-    default: return books.filter((book) => book.collection === "owned");
-  }
+export function shelfBooks(books, route, { toRead = false, status = "" } = {}) {
+  if (route === "to-buy") return books.filter((book) => book.collection === "wishlist");
+  if (toRead) return books.filter((book) => book.queued || book.collection === "reading_list");
+  if (status === "hold") return books.filter((book) => book.status === "hold");
+  return books.filter((book) => book.collection === "owned");
 }
 
 export const unknown = "—";

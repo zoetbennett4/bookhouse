@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { arrange, collections, pagePercent, routes, shelfBooks, shelfOptions, statuses, summarize, unknown } from "./model.js";
+import { arrange, collections, pagePercent, routes, shelfBooks, shelfOptions, statuses, summarize, unknown } from "./model.js?v=5";
 import { clearCache, connectLibrary, readCache, writeCache } from "./store.js";
 
 const $ = (id) => document.getElementById(id);
@@ -9,7 +9,7 @@ const preferences = readCache("burrow-view", {});
 const state = {
   session: null, books: [], loaded: false, readError: false, route: "library", register: false,
   view: "shelves",
-  sort: preferences.sort ?? "title", query: "", genre: "", language: "", status: "",
+  sort: preferences.sort ?? "title", query: "", genre: "", language: "", status: "", toRead: false,
 };
 let readSequence = 0;
 let lastRead = 0;
@@ -21,7 +21,6 @@ let dialogOpener;
 const iconPaths = {
   library: '<path d="M3 19h18M5 16V5h4v11m2 0V8h4v8m2 0-1-9 3-.4 1.5 9.4"/>',
   bookmark: '<path d="M6 4h12v16l-6-4-6 4V4Z"/>',
-  pause: '<path d="M9 6H6v12h3zM18 6h-3v12h3z"/>',
   progress: '<path d="M4 19h16M7 15v-4m5 4V7m5 8V4"/>',
   bag: '<path d="M5 8h14l1 12H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/>',
   download: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
@@ -29,8 +28,7 @@ const iconPaths = {
   signout: '<path d="M11 4H5v16h6m1-8h8m-3-3 3 3-3 3"/>',
   door: '<path d="M4 20h16M6 20v-8a6 6 0 0 1 12 0v8m-5-6h.1"/>',
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
-  sort: '<path d="M8 5v14m-3-3 3 3 3-3m5 3V5m-3 3 3-3 3 3"/>',
-  filter: '<path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="1.5" fill="currentColor"/><circle cx="15" cy="12" r="1.5" fill="currentColor"/>',
+  lantern: '<path d="M10 4a2 2 0 0 1 4 0M8 8l1-2h6l1 2M8 8h8l2 10H6L8 8Zm0 12h8"/><path d="M12 11s-2 2.3-2 3.5a2 2 0 0 0 4 0C14 13.3 12 11 12 11Z"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
@@ -140,11 +138,14 @@ function setRoute({ focus = false } = {}) {
   const hash = location.hash.slice(1);
   state.route = Object.hasOwn(routes, hash) ? hash : "library";
   if (state.route === "library") state.view = "shelves";
-  state.query = state.genre = state.language = state.status = "";
+  state.query = state.genre = state.language = "";
+  state.toRead = hash === "to-read";
+  state.status = hash === "on-hold" ? "hold" : "";
+  const formerShelf = state.toRead || state.status === "hold";
+  if (formerShelf) history.replaceState(history.state, "", "#library");
   $("query").value = "";
-  $("filter-toggle").setAttribute("aria-expanded", "false");
-  toggle("filters", false);
   $("account-menu").open = false;
+  setShelfControls(formerShelf);
   if (state.session) {
     render();
     if (focus) {
@@ -159,20 +160,30 @@ function render() {
     if (link.dataset.route === state.route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  for (const counter of document.querySelectorAll("[data-count]")) {
-    counter.textContent = state.loaded ? shelfBooks(state.books, counter.dataset.count).length : "";
-  }
   document.title = state.route === "library" ? "Zoë’s Bookhouse" : routes[state.route] + " · Zoë’s Bookhouse";
   toggle("catalog", state.route !== "progress");
   toggle("progress-page", state.route === "progress");
+  toggle("shelf-controls-toggle", state.route !== "progress");
 
   if (state.route === "progress") {
     renderProgress(summarize(state.books));
     return;
   }
   $("shelf-heading").textContent = routes[state.route];
+  $("shelf-heading").classList.toggle("visually-hidden", state.route === "library");
   updateFilterOptions();
   renderResults();
+}
+
+function setShelfControls(open) {
+  toggle("shelf-controls", open);
+  $("shelf-controls-toggle").setAttribute("aria-expanded", String(open));
+  if (open) $("account-menu").open = false;
+}
+
+function closeShelfControls() {
+  setShelfControls(false);
+  $("shelf-controls-toggle").focus();
 }
 
 function options(values, selected) {
@@ -182,16 +193,18 @@ function options(values, selected) {
 }
 
 function updateFilterOptions() {
-  const books = shelfBooks(state.books, state.route);
+  const books = shelfBooks(state.books, state.route, state);
   for (const field of ["genre", "language"]) {
     const choices = shelfOptions(books, field);
-    if (state[field] && !choices.includes(state[field])) state[field] = "";
+    if (state[field] && !choices.includes(state[field])) choices.push(state[field]);
     $(field).innerHTML = options({
       "": field === "genre" ? "All genres" : "All languages",
       ...Object.fromEntries(choices.map((choice) => [choice, choice === unknown ? "Unspecified" : choice])),
     }, state[field]);
   }
   $("status").innerHTML = options({ "": "Any status", "not-read": "Not yet read", ...statuses }, state.status);
+  $("to-read-only").checked = state.toRead;
+  toggle("to-read-filter", state.route === "library");
   $("sort").value = state.sort;
   if (!$("sort").value) {
     state.sort = "title";
@@ -204,25 +217,19 @@ function updateFilterOptions() {
 
 function renderResults() {
   if (!state.session || state.route === "progress") return;
-  const books = shelfBooks(state.books, state.route);
-  const filtered = state.query || state.genre || state.language || state.status;
+  const books = shelfBooks(state.books, state.route, state);
   const groups = arrange(books, state);
   const count = groups.reduce((total, [, group]) => total + group.length, 0);
-  const selectedFilters = ["genre", "language", "status"].filter((field) => state[field]).length;
+  const selectedFilters = [state.query.trim(), state.genre, state.language, state.status, state.toRead].filter(Boolean).length;
   $("filter-count").textContent = selectedFilters;
   toggle("filter-count", selectedFilters > 0);
-  toggle("toolbar", state.loaded && books.length > 0);
-  if (!books.length) {
-    toggle("filters", false);
-    $("filter-toggle").setAttribute("aria-expanded", "false");
-  }
   $("shelf-count").textContent = state.loaded
-    ? (filtered ? count + " of " + books.length + " books" : count + (count === 1 ? " book" : " books"))
+    ? (count < books.length ? count + " of " + books.length + " books" : count + (count === 1 ? " book" : " books"))
     : "";
 
   if (!state.loaded) {
     $("results").innerHTML = loadingPanel();
-  } else if (books.length === 0) {
+  } else if (!books.length && !selectedFilters) {
     $("results").innerHTML = emptyShelf();
   } else if (!count) {
     $("results").innerHTML = '<div class="empty-state">' + icon("search") + '<h3>No matching books</h3>' +
@@ -244,17 +251,13 @@ function loadingPanel() {
 }
 
 function emptyShelf() {
-  const emptyNotes = {
-    "to-read": "Set aside a book with the To read button in its details.",
-    "on-hold": "Choose On hold as the reading status when you edit a book.",
-    "to-buy": "Add a book here to keep it on your wishlist.",
-  };
   const isNewLibrary = state.route === "library" && state.books.length === 0;
+  const emptyNote = state.route === "to-buy" ? "Add a book here to keep it on your wishlist." : "Add a book to start filling your shelves.";
   return '<div class="empty-state">' + icon(isNewLibrary ? "door" : "library") +
     "<h3>" + (isNewLibrary ? "Bring in your books" : "This shelf is empty") + "</h3>" +
     (isNewLibrary
       ? '<p>Enter your one-time import code to bring in the books from your spreadsheet.</p><button class="button primary" data-action="import">Import my library</button>'
-      : '<p>' + (emptyNotes[state.route] ?? "Add a book to start filling your shelves.") + '</p>') + "</div>";
+      : '<p>' + emptyNote + '</p>') + "</div>";
 }
 
 const palette = [
@@ -396,7 +399,7 @@ function openEditor(book = null) {
   const current = book ?? {
     title: "", author: "", author_sort: "", genre: "", language: "", publication: "", location: "",
     collection: state.route === "to-buy" ? "wishlist" : "owned",
-    status: state.route === "on-hold" ? "hold" : "unread", queued: state.route === "to-read",
+    status: state.route === "library" && state.status === "hold" ? "hold" : "unread", queued: state.toRead,
     current_page: null, pages: null, notes: "", finished_on: null,
   };
   const textInput = (name, label, extra = "") => '<label>' + label + '<input name="' + name +
@@ -548,10 +551,11 @@ async function action(name, button) {
     case "retry": await refresh(); break;
     case "clear-filters":
       state.query = state.genre = state.language = state.status = "";
+      state.toRead = false;
       $("query").value = "";
       updateFilterOptions();
       renderResults();
-      $("query").focus();
+      if (!$("shelf-controls").hidden) $("query").focus();
       break;
     case "sign-out": {
       const { error } = await auth.signOut({ scope: "local" });
@@ -604,6 +608,9 @@ $("auth-mode").onclick = () => {
 };
 
 document.addEventListener("click", (event) => {
+  if (!$("shelf-controls").hidden && !event.target.closest("#shelf-controls, #shelf-controls-toggle")) {
+    setShelfControls(false);
+  }
   const target = event.target.closest("[data-book], [data-action], [data-view]");
   if (!target) {
     if (!event.target.closest("#account-menu")) $("account-menu").open = false;
@@ -626,19 +633,29 @@ $("dialog").addEventListener("close", () => {
   if (dialogOpener?.isConnected) dialogOpener.focus();
   else if (state.session) focusView();
 });
-$("filter-toggle").onclick = () => {
-  const show = $("filters").hidden;
-  $("filter-toggle").setAttribute("aria-expanded", String(show));
-  toggle("filters", show);
+$("shelf-controls-toggle").onclick = () => {
+  const open = $("shelf-controls").hidden;
+  setShelfControls(open);
+  if (open && !matchMedia("(pointer: coarse)").matches) $("query").focus();
 };
+$("shelf-controls-close").onclick = closeShelfControls;
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !$("shelf-controls").hidden) closeShelfControls();
+});
 $("query").oninput = (event) => {
   state.query = event.target.value;
+  renderResults();
+};
+$("to-read-only").onchange = (event) => {
+  state.toRead = event.target.checked;
+  updateFilterOptions();
   renderResults();
 };
 for (const field of ["genre", "language", "status", "sort"]) {
   $(field).onchange = (event) => {
     state[field] = event.target.value;
     if (field === "sort") writeCache("burrow-view", { sort: state.sort });
+    if (field === "status") updateFilterOptions();
     renderResults();
   };
 }

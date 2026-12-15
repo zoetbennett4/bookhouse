@@ -51,9 +51,9 @@
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest?v=3">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="assets/supabase.js" defer></script>
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </head>
 <body>
   <section id="entrance" class="entrance" aria-label="Library entrance">
@@ -82,68 +82,57 @@
     </section>
 
     <div id="shell" class="shell" hidden>
-      <aside class="sidebar" aria-label="Library navigation">
-        <a class="brand" href="#library">
-          <img width="44" height="44" src="assets/icon-192.png" alt="">
-          <span>Zoë’s Bookhouse</span>
-        </a>
-        <nav class="navigation" aria-label="Shelves">
-          <a class="nav-link" href="#library" data-route="library"><span data-icon="library"></span><span>Library</span></a>
-          <a class="nav-link" href="#to-read" data-route="to-read"><span data-icon="bookmark"></span><span>To read</span><span class="nav-count" data-count="to-read"></span></a>
-          <a class="nav-link" href="#on-hold" data-route="on-hold"><span data-icon="pause"></span><span>On hold</span><span class="nav-count" data-count="on-hold"></span></a>
-          <a class="nav-link" href="#progress" data-route="progress"><span data-icon="progress"></span><span>Progress</span></a>
-        </nav>
-        <a class="nav-link nav-wishlist" href="#to-buy" data-route="to-buy"><span data-icon="bag"></span><span>To buy</span></a>
-        <div class="sidebar-bottom">
-          <div class="sidebar-divider"></div>
-          <button class="nav-link" type="button" data-action="install"><span data-icon="download"></span><span>Install app</span></button>
-          <button class="nav-link" type="button" data-action="sign-out"><span data-icon="signout"></span><span>Sign out</span></button>
-        </div>
-      </aside>
-
       <main id="main" class="main" tabindex="-1">
         <header class="topbar">
-          <a class="mobile-brand" href="#library"><img src="assets/icon-192.png" alt="" width="33" height="33"> Zoë’s Bookhouse</a>
+          <a class="brand" href="#library" data-route="library"><img src="assets/icon-192.png" alt="" width="32" height="32"><span>Zoë’s Bookhouse</span></a>
           <span id="sync-status" class="sync-status" role="status"></span>
+          <button class="icon-button lantern-button" id="shelf-controls-toggle" type="button" aria-label="Search and filter books" title="Search and filter books" aria-expanded="false" aria-controls="shelf-controls">
+            <span data-icon="lantern"></span><span id="filter-count" class="filter-count" aria-hidden="true" hidden></span>
+          </button>
           <details class="account-menu" id="account-menu">
             <summary class="icon-button account-button" aria-label="Library options"><span data-icon="dots"></span></summary>
             <div class="menu-panel">
-              <a href="#to-buy" class="mobile-wishlist"><span data-icon="bag"></span> To buy</a>
+              <button type="button" data-action="add"><span data-icon="plus"></span> Add book</button>
+              <a href="#progress" data-route="progress"><span data-icon="progress"></span> Progress</a>
+              <a href="#to-buy" data-route="to-buy"><span data-icon="bag"></span> To buy</a>
               <button type="button" data-action="import"><span data-icon="import"></span> Import from spreadsheet</button>
               <button type="button" data-action="install"><span data-icon="download"></span> Install app</button>
               <button type="button" data-action="sign-out"><span data-icon="signout"></span> Sign out</button>
             </div>
           </details>
+          <section id="shelf-controls" class="shelf-controls" aria-labelledby="shelf-controls-heading" hidden>
+            <div class="shelf-controls-header">
+              <div>
+                <h2 id="shelf-controls-heading">Find books</h2>
+                <p id="shelf-count" class="subtle" aria-live="polite"></p>
+              </div>
+              <button class="icon-button" id="shelf-controls-close" type="button" aria-label="Close shelf controls"><span data-icon="close"></span></button>
+            </div>
+            <label class="search-field"><span data-icon="search"></span><input id="query" type="search" placeholder="Search books…" aria-label="Search books"></label>
+            <div class="shelf-filter-fields">
+              <label>Sort by <select id="sort" aria-label="Sort books">
+                <option value="title">Title A–Z</option><option value="title-desc">Title Z–A</option>
+                <option value="author">Author A–Z</option><option value="author-desc">Author Z–A</option>
+                <option value="genre">Genre</option><option value="language">Language</option>
+                <option value="status">Reading status</option>
+              </select></label>
+              <label>Reading status <select id="status"></select></label>
+              <label>Genre <select id="genre"></select></label>
+              <label>Language <select id="language"></select></label>
+            </div>
+            <label id="to-read-filter" class="checkbox"><input id="to-read-only" type="checkbox"> To read only</label>
+            <div class="shelf-controls-footer">
+              <button type="button" class="text-button" data-action="clear-filters">Clear filters</button>
+              <div class="view-switch" role="group" aria-label="Library view">
+                <button class="icon-button" type="button" data-view="shelves" aria-label="Shelves view" title="Shelves view"><span data-icon="library"></span></button>
+                <button class="icon-button" type="button" data-view="list" aria-label="List view" title="List view"><span data-icon="list"></span></button>
+              </div>
+            </div>
+          </section>
         </header>
 
         <section id="catalog" aria-labelledby="shelf-heading">
-          <div class="section-heading">
-            <div>
-              <h1 id="shelf-heading">The shelves</h1>
-              <p id="shelf-count" class="subtle" aria-live="polite"></p>
-            </div>
-            <button class="button primary" type="button" data-action="add"><span data-icon="plus"></span> Add book</button>
-          </div>
-          <div id="toolbar" class="toolbar">
-            <label class="search-field"><span data-icon="search"></span><input id="query" type="search" placeholder="Search books…" aria-label="Search books"></label>
-            <label class="sort-field"><span data-icon="sort"></span><select id="sort" aria-label="Sort books">
-              <option value="title">Title A–Z</option><option value="title-desc">Title Z–A</option>
-              <option value="author">Author A–Z</option><option value="author-desc">Author Z–A</option>
-              <option value="genre">Genre</option><option value="language">Language</option>
-              <option value="status">Reading status</option>
-            </select></label>
-            <button class="button filter-button" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters"><span data-icon="filter"></span> Filters<span id="filter-count" class="filter-count" hidden></span></button>
-            <div class="view-switch" role="group" aria-label="Library view">
-              <button class="icon-button" type="button" data-view="shelves" aria-label="Shelves view" title="Shelves view"><span data-icon="library"></span></button>
-              <button class="icon-button" type="button" data-view="list" aria-label="List view" title="List view"><span data-icon="list"></span></button>
-            </div>
-          </div>
-          <div id="filters" class="filters" hidden>
-            <label>Genre <select id="genre"></select></label>
-            <label>Language <select id="language"></select></label>
-            <label>Reading status <select id="status"></select></label>
-            <button type="button" class="text-button" data-action="clear-filters">Clear filters</button>
-          </div>
+          <h1 id="shelf-heading" class="shelf-heading visually-hidden">The shelves</h1>
           <div id="results"></div>
         </section>
         <section id="progress-page" class="progress-page" aria-labelledby="progress-heading" hidden></section>
