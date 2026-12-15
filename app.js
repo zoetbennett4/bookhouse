@@ -28,7 +28,6 @@ const iconPaths = {
   signout: '<path d="M11 4H5v16h6m1-8h8m-3-3 3 3-3 3"/>',
   door: '<path d="M4 20h16M6 20v-8a6 6 0 0 1 12 0v8m-5-6h.1"/>',
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
-  lantern: '<path d="M10 4a2 2 0 0 1 4 0M8 8l1-2h6l1 2M8 8h8l2 10H6L8 8Zm0 12h8"/><path d="M12 11s-2 2.3-2 3.5a2 2 0 0 0 4 0C14 13.3 12 11 12 11Z"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   dots: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
@@ -217,6 +216,7 @@ function updateFilterOptions() {
 
 function renderResults() {
   if (!state.session || state.route === "progress") return;
+  $("catalog").classList.toggle("shelf-scene", state.view === "shelves");
   const books = shelfBooks(state.books, state.route, state);
   const groups = arrange(books, state);
   const count = groups.reduce((total, [, group]) => total + group.length, 0);

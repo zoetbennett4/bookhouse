@@ -51,9 +51,9 @@
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest?v=3">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="assets/supabase.js" defer></script>
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </head>
 <body>
   <section id="entrance" class="entrance" aria-label="Library entrance">
@@ -84,22 +84,25 @@
     <div id="shell" class="shell" hidden>
       <main id="main" class="main" tabindex="-1">
         <header class="topbar">
-          <a class="brand" href="#library" data-route="library"><img src="assets/icon-192.png" alt="" width="32" height="32"><span>Zoë’s Bookhouse</span></a>
-          <span id="sync-status" class="sync-status" role="status"></span>
-          <button class="icon-button lantern-button" id="shelf-controls-toggle" type="button" aria-label="Search and filter books" title="Search and filter books" aria-expanded="false" aria-controls="shelf-controls">
-            <span data-icon="lantern"></span><span id="filter-count" class="filter-count" aria-hidden="true" hidden></span>
-          </button>
-          <details class="account-menu" id="account-menu">
-            <summary class="icon-button account-button" aria-label="Library options"><span data-icon="dots"></span></summary>
-            <div class="menu-panel">
-              <button type="button" data-action="add"><span data-icon="plus"></span> Add book</button>
-              <a href="#progress" data-route="progress"><span data-icon="progress"></span> Progress</a>
-              <a href="#to-buy" data-route="to-buy"><span data-icon="bag"></span> To buy</a>
-              <button type="button" data-action="import"><span data-icon="import"></span> Import from spreadsheet</button>
-              <button type="button" data-action="install"><span data-icon="download"></span> Install app</button>
-              <button type="button" data-action="sign-out"><span data-icon="signout"></span> Sign out</button>
-            </div>
-          </details>
+          <a class="brand" href="#library" data-route="library">Zoë’s Bookhouse</a>
+          <div class="crown-controls">
+            <span id="sync-status" class="sync-status" role="status"></span>
+            <details class="account-menu" id="account-menu">
+              <summary class="icon-button account-button" aria-label="Library options"><span data-icon="dots"></span></summary>
+              <div class="menu-panel">
+                <button type="button" data-action="add"><span data-icon="plus"></span> Add book</button>
+                <a href="#progress" data-route="progress"><span data-icon="progress"></span> Progress</a>
+                <a href="#to-buy" data-route="to-buy"><span data-icon="bag"></span> To buy</a>
+                <button type="button" data-action="import"><span data-icon="import"></span> Import from spreadsheet</button>
+                <button type="button" data-action="install"><span data-icon="download"></span> Install app</button>
+                <button type="button" data-action="sign-out"><span data-icon="signout"></span> Sign out</button>
+              </div>
+            </details>
+            <button class="lantern-button" id="shelf-controls-toggle" type="button" aria-label="Search and filter books" title="Search and filter books" aria-expanded="false" aria-controls="shelf-controls">
+              <img src="assets/lantern.webp" alt="" width="60" height="76" draggable="false">
+              <span id="filter-count" class="filter-count" aria-hidden="true" hidden></span>
+            </button>
+          </div>
           <section id="shelf-controls" class="shelf-controls" aria-labelledby="shelf-controls-heading" hidden>
             <div class="shelf-controls-header">
               <div>
@@ -131,7 +134,7 @@
           </section>
         </header>
 
-        <section id="catalog" aria-labelledby="shelf-heading">
+        <section id="catalog" class="shelf-scene" aria-labelledby="shelf-heading">
           <h1 id="shelf-heading" class="shelf-heading visually-hidden">The shelves</h1>
           <div id="results"></div>
         </section>

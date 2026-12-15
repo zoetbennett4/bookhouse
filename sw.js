@@ -1,9 +1,9 @@
 const cachePrefix = "zoes-bookhouse-static-";
-const cacheName = cachePrefix + "v5";
+const cacheName = cachePrefix + "v6";
 const localFiles = [
-  "./", "./index.html", "./app.js?v=5", "./model.js?v=5", "./store.js", "./config.js", "./styles.css?v=5", "./manifest.webmanifest?v=3",
+  "./", "./index.html", "./app.js?v=6", "./model.js?v=5", "./store.js", "./config.js", "./styles.css?v=6", "./manifest.webmanifest?v=3",
   "./assets/supabase.js", "./assets/fraunces.woff2", "./assets/dm-sans.woff2", "./assets/reading-room.webp",
-  "./assets/icon-192.png", "./assets/icon-512.png", "./assets/entry-door.webp",
+  "./assets/icon-192.png", "./assets/icon-512.png", "./assets/entry-door.webp", "./assets/lantern.webp",
 ];
 const assetURLs = new Set(localFiles.map((path) => new URL(path, self.registration.scope).href));
 
