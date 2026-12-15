@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#29372b">
+  <meta name="description" content="Add a free Bookhouse bookshelf widget to your iPhone.">
+  <title>Home Screen widget · Zoë’s Bookhouse</title>
+  <link rel="icon" href="../assets/icon-192.png">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="widget.css?v=1">
+  <script type="module" src="setup.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar setup-topbar">
+    <a class="brand" href="../">Zoë’s Bookhouse</a>
+    <a class="setup-back" href="../">← Library</a>
+  </header>
+  <main class="setup-main">
+    <div class="setup-intro">
+      <h1>A shelf on your Home Screen</h1>
+      <p>Your current reads and reading progress, in a free iPhone widget.</p>
+    </div>
+    <div class="setup-columns">
+      <figure class="widget-preview">
+        <img src="preview.png" width="720" height="340" alt="An example wooden Bookhouse widget with titled book spines and a reading-progress bar.">
+        <figcaption>Example titles. Your own books appear after you connect.</figcaption>
+      </figure>
+      <div>
+        <ol class="setup-steps">
+          <li>
+            <h2>Install Scriptable</h2>
+            <p>Use the latest version of the free Scriptable app.</p>
+            <a class="button" href="https://apps.apple.com/us/app/scriptable/id1405459188">Get Scriptable</a>
+          </li>
+          <li>
+            <h2>Add Bookhouse to Scriptable</h2>
+            <p>Copy the script, open Scriptable, and tap <strong>+</strong>. Paste the code and name the script <strong>Bookhouse</strong>.</p>
+            <div class="setup-actions">
+              <button class="button primary" id="copy-script" type="button" disabled>Loading script…</button>
+              <a class="text-button" href="scriptable:///">Open Scriptable</a>
+            </div>
+            <p id="copy-message" class="copy-message" role="status"></p>
+            <textarea id="script-fallback" aria-label="Bookhouse widget code" readonly spellcheck="false" hidden></textarea>
+            <p>Tap <strong>&#x25B6;&#xFE0E;</strong> to run it, then sign in with your Bookhouse email and password. A widget preview will open.</p>
+          </li>
+          <li>
+            <h2>Put the shelf on your Home Screen</h2>
+            <p>Touch and hold an empty spot on your Home Screen. Choose <strong>Edit → Add Widget</strong>, find <strong>Scriptable</strong>, and add a <strong>medium</strong> widget.</p>
+            <p>Touch and hold the new widget, choose <strong>Edit Widget</strong>, and set <strong>Script</strong> to <strong>Bookhouse</strong>. Small and large sizes work too.</p>
+          </li>
+        </ol>
+        <div class="setup-notes">
+          <p>Your connection and saved widget view stay in your iPhone’s Keychain.</p>
+          <p>iPhone controls when widgets refresh. Run Bookhouse in Scriptable to update its saved view. To disconnect it, run the script and choose <strong>Disconnect widget</strong>.</p>
+        </div>
+      </div>
+    </div>
+    <noscript><p>Enable JavaScript to copy the widget code, or <a href="Bookhouse.js" download>download Bookhouse.js</a>.</p></noscript>
+  </main>
+</body>
+</html>

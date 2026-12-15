@@ -1,0 +1,47 @@
+.setup-topbar {
+  --case-edge: clamp(12px, 3vw, 25px);
+  position: relative;
+}
+.setup-back {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  padding: 8px 0;
+  font-size: .84rem;
+  font-weight: 650;
+  color: #352012;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.setup-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.setup-main {
+  width: min(100%, 1060px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) clamp(20px, 4vw, 40px) 40px;
+}
+.setup-intro { max-width: 660px; margin-bottom: 32px; }
+.setup-intro h1 { font-size: clamp(2rem, 4.5vw, 3rem); color: var(--green-dark); }
+.setup-intro p { margin-top: 12px; color: var(--muted); }
+.setup-columns { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 50px; align-items: start; }
+.widget-preview { position: sticky; top: 24px; margin: 0; }
+.widget-preview img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 12px 28px #39281e24; }
+.widget-preview figcaption { margin-top: 12px; font-size: .82rem; color: var(--muted); }
+.setup-steps { margin: 0; padding-left: 24px; }
+.setup-steps li { padding-left: 6px; }
+.setup-steps li + li { margin-top: 27px; }
+.setup-steps li::marker { font-weight: 700; color: var(--green); }
+.setup-steps h2 { font-size: 1.4rem; color: var(--green-dark); }
+.setup-steps p { margin: 9px 0 12px; }
+.setup-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; }
+.setup-actions .text-button { font-size: .87rem; }
+.copy-message { color: var(--green); font-size: .86rem; }
+.copy-message:empty { display: none; }
+#script-fallback { width: 100%; height: 180px; margin: 0 0 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--cream); font: 12px/1.5 monospace; }
+.setup-notes { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 15px; font-size: .83rem; color: var(--muted); }
+.setup-notes p + p { margin-top: 9px; }
+@media (max-width: 700px) {
+  .setup-back { grid-column: 2; }
+  .setup-columns { grid-template-columns: 1fr; gap: 30px; }
+  .widget-preview { position: static; max-width: 420px; }
+  .setup-intro { margin-bottom: 24px; }
+}
