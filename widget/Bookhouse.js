@@ -1,6 +1,6 @@
 // Variables used by Scriptable.
 // icon-color: deep-green; icon-glyph: book;
-// Widget version 2.
+// Widget version 3.
 // Zoë's Bookhouse widget. Install the latest Scriptable, paste this script,
 // name it Bookhouse, and run it once to sign in.
 
@@ -225,6 +225,7 @@ function drawBook(context, book, x, bottom, rowHeight) {
   fill(context, new Rect(x + 4, top + 8, width - 8, 0.7), ink, 0.65);
 
   const label = new DrawContext();
+  label.opaque = false;
   const length = height - 27;
   const labelHeight = width - 9;
   label.size = new Size(length, labelHeight);
