@@ -10,6 +10,12 @@
   font-weight: 100 1000;
   font-display: swap;
 }
+@font-face {
+  font-family: "Cinzel Decorative";
+  src: url("assets/cinzel-decorative-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 :root {
   color-scheme: light;
   --paper: #f7f2e7;
@@ -182,8 +188,8 @@ textarea { resize: vertical; }
   min-width: 0;
   padding: 4px 0;
   color: #352012;
-  font: 680 clamp(1.55rem, 3.5vw, 2.9rem)/1.04 var(--serif);
-  letter-spacing: -.028em;
+  font: 700 clamp(1.55rem, 3.6vw, 2.7rem)/1.12 "Cinzel Decorative", var(--serif);
+  letter-spacing: .005em;
   text-align: center;
   text-shadow: 0 -1px #1b0b06a6, 0 1px #f2c78cdb, 0 2px 2px #e5ab686e;
   text-decoration: none;
@@ -655,7 +661,7 @@ textarea { resize: vertical; }
 @media (max-width: 700px) {
   .main { --shelf-depth: 191px; }
   .topbar { grid-template-columns: minmax(0, 1fr) auto; min-height: 64px; }
-  .brand { grid-column: 1; justify-self: start; font-size: clamp(1.26rem, 5.25vw, 1.7rem); text-align: left; }
+  .brand { grid-column: 1; justify-self: start; font-size: clamp(1.14rem, 5.4vw, 1.72rem); text-align: left; }
   .crown-controls { grid-column: 2; gap: 4px; }
   .account-button { width: 35px; height: 35px; }
   .welcome { align-items: end; padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); }
