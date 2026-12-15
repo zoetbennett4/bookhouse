@@ -8,7 +8,7 @@ const auth = store.supabase.auth;
 const preferences = readCache("burrow-view", {});
 const state = {
   session: null, books: [], loaded: false, readError: false, route: "library", register: false,
-  view: preferences.view === "list" ? "list" : "shelves",
+  view: "shelves",
   sort: preferences.sort ?? "title", query: "", genre: "", language: "", status: "",
 };
 let readSequence = 0;
@@ -37,7 +37,6 @@ const iconPaths = {
   close: '<path d="m6 6 12 12M6 18 18 6"/>',
   edit: '<path d="m5 16-1 4 4-1L19 8l-3-3L5 16Zm9-9 3 3"/>',
   check: '<path d="m5 12 4 4 10-10"/>',
-  leaf: '<path d="M4 19c5-6 10-7 15-13M6 15C5 8 10 4 20 4c0 8-4 13-12 12"/>',
 };
 
 function icon(name) {
@@ -140,6 +139,7 @@ function sessionChanged(session) {
 function setRoute({ focus = false } = {}) {
   const hash = location.hash.slice(1);
   state.route = Object.hasOwn(routes, hash) ? hash : "library";
+  if (state.route === "library") state.view = "shelves";
   state.query = state.genre = state.language = state.status = "";
   $("query").value = "";
   $("filter-toggle").setAttribute("aria-expanded", "false");
@@ -163,18 +163,13 @@ function render() {
     counter.textContent = state.loaded ? shelfBooks(state.books, counter.dataset.count).length : "";
   }
   document.title = state.route === "library" ? "Zoë’s Bookhouse" : routes[state.route] + " · Zoë’s Bookhouse";
-  toggle("hero", state.route === "library");
   toggle("catalog", state.route !== "progress");
   toggle("progress-page", state.route === "progress");
 
-  const totals = summarize(state.books);
   if (state.route === "progress") {
-    renderProgress(totals);
+    renderProgress(summarize(state.books));
     return;
   }
-  $("hero-stats").innerHTML = state.loaded
-    ? '<span>' + icon("library") + ' ' + totals.total + ' books</span><a href="#progress">' + icon("leaf") + ' ' + totals.read + ' read</a>'
-    : "";
   $("shelf-heading").textContent = routes[state.route];
   updateFilterOptions();
   renderResults();
@@ -622,7 +617,6 @@ document.addEventListener("click", (event) => {
     void action(target.dataset.action, target);
   } else {
     state.view = target.dataset.view;
-    writeCache("burrow-view", { view: state.view, sort: state.sort });
     updateFilterOptions();
     renderResults();
   }
@@ -644,7 +638,7 @@ $("query").oninput = (event) => {
 for (const field of ["genre", "language", "status", "sort"]) {
   $(field).onchange = (event) => {
     state[field] = event.target.value;
-    if (field === "sort") writeCache("burrow-view", { view: state.view, sort: state.sort });
+    if (field === "sort") writeCache("burrow-view", { sort: state.sort });
     renderResults();
   };
 }

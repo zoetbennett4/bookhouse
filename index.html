@@ -51,9 +51,9 @@
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest?v=3">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="assets/supabase.js" defer></script>
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
   <section id="entrance" class="entrance" aria-label="Library entrance">
@@ -70,9 +70,7 @@
       <div class="welcome-panel">
         <img class="welcome-mark" src="assets/icon-192.png" width="58" height="58" alt="">
         <h1 id="welcome-heading" tabindex="-1">Zoë’s Bookhouse</h1>
-        <p class="welcome-subtitle">Zoë’s library</p>
         <form id="sign-in" class="auth-form" aria-label="Sign in">
-          <p class="auth-hint">You can use your Hittite study account here.</p>
           <label>Email <input name="email" type="email" autocomplete="username" required></label>
           <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
           <p id="auth-error" class="form-message" role="status"></p>
@@ -118,18 +116,10 @@
           </details>
         </header>
 
-        <div id="hero" class="hero">
-          <div class="hero-copy">
-            <p class="hero-kicker"><span></span> Zoë’s library</p>
-            <h1>Welcome to<br>Zoë’s Bookhouse</h1>
-            <div class="hero-stats" id="hero-stats"></div>
-          </div>
-        </div>
-
         <section id="catalog" aria-labelledby="shelf-heading">
           <div class="section-heading">
             <div>
-              <h2 id="shelf-heading">The shelves</h2>
+              <h1 id="shelf-heading">The shelves</h1>
               <p id="shelf-count" class="subtle" aria-live="polite"></p>
             </div>
             <button class="button primary" type="button" data-action="add"><span data-icon="plus"></span> Add book</button>
