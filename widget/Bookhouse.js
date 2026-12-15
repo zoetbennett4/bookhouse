@@ -1,5 +1,6 @@
 // Variables used by Scriptable.
 // icon-color: deep-green; icon-glyph: book;
+// Widget version 2.
 // Zoë's Bookhouse widget. Install the latest Scriptable, paste this script,
 // name it Bookhouse, and run it once to sign in.
 
@@ -32,9 +33,11 @@ function disconnect() {
 
 async function requestJSON(path, { token = "", body = null } = {}) {
   const request = new Request(bookhouse.api + path);
-  request.headers = { apikey: bookhouse.publicKey, "Content-Type": "application/json" };
+  const headers = { apikey: bookhouse.publicKey, "Content-Type": "application/json" };
+  if (token) headers.Authorization = "Bearer " + token;
+  // Assign the complete dictionary so Scriptable keeps the authorization header.
+  request.headers = headers;
   request.timeoutInterval = 8;
-  if (token) request.headers.Authorization = "Bearer " + token;
   if (body) {
     request.method = "POST";
     request.body = JSON.stringify(body);
