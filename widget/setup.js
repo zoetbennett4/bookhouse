@@ -7,7 +7,7 @@ async function loadScript() {
   button.disabled = true;
   button.textContent = "Loading script…";
   try {
-    const response = await fetch("./Bookhouse.js?v=4");
+    const response = await fetch("./Bookhouse.js?v=5");
     if (!response.ok) throw new Error("The widget code could not load.");
     source = await response.text();
     if (!source.startsWith("// Variables used by Scriptable.")) throw new Error("Unexpected response.");

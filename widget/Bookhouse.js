@@ -1,12 +1,12 @@
 // Variables used by Scriptable.
 // icon-color: deep-green; icon-glyph: book;
-// Widget version 4.
+// Widget version 5.
 // Zoë's Bookhouse widget. Install the latest Scriptable, paste this script,
 // name it Bookhouse, and run it once to sign in.
 
 const bookhouse = {
   home: "https://zoetbennett4.github.io/bookhouse/",
-  app: "webapp://zoetbennett4.github.io/bookhouse/",
+  app: "shortcuts://run-shortcut?name=Open%20Bookhouse",
   api: "https://uaasxlhehfiiurtqhwnl.supabase.co",
   publicKey: "sb_publishable_BO6zSwh6mAB95ydHW48ieQ_y4BAUZb2",
   sessionKey: "zoes-bookhouse-widget-session-v1",

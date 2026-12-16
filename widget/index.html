@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/icon-192.png">
   <link rel="stylesheet" href="../styles.css?v=8">
   <link rel="stylesheet" href="widget.css?v=1">
-  <script type="module" src="setup.js?v=4"></script>
+  <script type="module" src="setup.js?v=5"></script>
 </head>
 <body>
   <header class="topbar setup-topbar">
@@ -34,6 +34,11 @@
             <a class="button" href="https://apps.apple.com/us/app/scriptable/id1405459188">Get Scriptable</a>
           </li>
           <li>
+            <h2>Set up the app-opening Shortcut</h2>
+            <p>In Apple Shortcuts, create a shortcut named exactly <strong>Open Bookhouse</strong>. Add the <strong>Open URLs</strong> action with <code>webapp://zoetbennett4.github.io/bookhouse/</code>, then run it once to check that your saved Bookhouse app opens.</p>
+            <p>Already made the working Shortcut? Rename it <strong>Open Bookhouse</strong>.</p>
+          </li>
+          <li>
             <h2>Add Bookhouse to Scriptable</h2>
             <p>Copy the script, open Scriptable, and tap <strong>+</strong>. Paste the code and name the script <strong>Bookhouse</strong>.</p>
             <div class="setup-actions">
@@ -52,7 +57,8 @@
           </li>
         </ol>
         <div class="setup-notes">
-          <p>Keep Bookhouse added to your Home Screen so tapping the widget can open the saved app.</p>
+          <p>Keep Bookhouse added to your Home Screen and keep the <strong>Open Bookhouse</strong> Shortcut. Widget taps run that Shortcut to open your saved app.</p>
+          <p>After updating an existing script, remove and add the Scriptable widget again to reload its tap action. Choose <strong>Bookhouse</strong> as its script.</p>
           <p>Your connection and saved widget view stay in your iPhone’s Keychain.</p>
           <p>iPhone controls when widgets refresh. Run Bookhouse in Scriptable to update its saved view. To disconnect it, run the script and choose <strong>Disconnect widget</strong>.</p>
         </div>
